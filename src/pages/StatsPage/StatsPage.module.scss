@@ -1,0 +1,135 @@
+:root {
+  --primary-color: #10B981;
+  --secondary-color: #d9e4f5;
+
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
+  --spacing: 2rem;
+
+  --font-family: 'Roboto', sans-serif;
+  --font-title: 2.5rem;
+  --font-description: 1.1rem;
+  --font-card: 1.2rem;
+}
+
+.statsPage {
+  padding: var(--spacing);
+  background: var(--secondary-color);
+  min-height: 100vh;
+  font-family: var(--font-family);
+  text-align: center;
+
+  .title {
+    color: var(--primary-color);
+    font-size: var(--font-title);
+    margin-bottom: 1rem;
+    transition: text-shadow 0.3s ease;
+
+    &:hover {
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .description {
+    color: #4A5568;
+    font-size: var(--font-description);
+    margin-bottom: 2rem;
+  }
+
+  .statsContainer {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+
+    .statCard {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      font-size: var(--font-card);
+      width: 200px;
+      transition: transform 0.3s ease;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  .statsButton {
+    display: inline-block;
+    margin: 1rem 0;
+    padding: 0.75rem 2rem;
+    background: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: #059669;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .statsPage {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .statsPage {
+    padding: 1rem;
+
+    .title {
+      font-size: 2rem;
+    }
+
+    .statsContainer {
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+
+      .statCard {
+        width: 100%;
+        max-width: 350px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .statsPage {
+    .description {
+      font-size: 0.9rem;
+    }
+
+    .statsContainer .statCard {
+      padding: 1rem;
+      font-size: 1rem;
+    }
+
+    .statsButton {
+      padding: 0.5rem 1.5rem;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+@media (max-width: 320px) {
+  .statsPage {
+    padding: 0.75rem;
+
+    .title {
+      font-size: 1.6rem;
+    }
+
+    .statsContainer .statCard {
+      max-width: 100%;
+      font-size: 0.9rem;
+    }
+  }
+}
